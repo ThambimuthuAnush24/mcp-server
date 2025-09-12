@@ -1,4 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { mockChatCompletion } from '@/utils/mockData';
+
+// Environment detection to handle GitHub Pages deployment
+const isStaticExport = process.env.NEXT_PUBLIC_GITHUB_PAGES === 'true' || 
+                       typeof window !== 'undefined';
 
 // Handle chat requests through the MCP server
 export async function POST(request: NextRequest) {
@@ -13,11 +18,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // For now, return a mock response
-    // In a real implementation, this would call the MCP server
-    const mockResponse = await generateMockResponse(message);
+    // For GitHub Pages deployment, use mock data
+    // For normal deployment, use the existing mock function which could later be replaced with real MCP calls
+    const chatResponse = isStaticExport 
+      ? mockChatCompletion(message)
+      : { response: await generateMockResponse(message) };
 
-    return NextResponse.json({ response: mockResponse });
+    return NextResponse.json(chatResponse);
   } catch (error) {
     console.error('Error processing chat request:', error);
     

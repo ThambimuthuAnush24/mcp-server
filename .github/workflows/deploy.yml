@@ -1,0 +1,40 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v2
+
+      - name: Setup Node.js ⚙️
+        uses: actions/setup-node@v2
+        with:
+          node-version: "18"
+
+      # Install and build both backend and frontend
+      - name: Install and Build 🔧
+        run: |
+          # Install backend dependencies
+          npm ci
+          npm run build
+
+          # Install frontend dependencies and build
+          cd frontend
+          npm ci
+          npm run build
+          # Create .nojekyll file to prevent GitHub from ignoring files that begin with an underscore
+          touch out/.nojekyll
+
+      # Deploy to GitHub Pages
+      - name: Deploy 🚀
+        uses: JamesIves/github-pages-deploy-action@4.1.5
+        with:
+          branch: gh-pages # The branch the action should deploy to
+          folder: frontend/out # The folder the action should deploy
+          clean: true # Automatically remove deleted files from the deploy branch

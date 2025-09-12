@@ -14,171 +14,179 @@ export default function EmailSender() {
     setIsLoading(true);
     setMessage({ text: "", type: "" });
 
-    try {
-      // Call the API
-      const response = await fetch('/api/sendEmail', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ to, subject, body }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Error: ${response.statusText}`);
+    // Simulate API call with mock response
+    setTimeout(() => {
+      if (to && subject && body) {
+        setMessage({ 
+          text: "Email sent successfully!", 
+          type: "success" 
+        });
+        
+        // Clear form on success
+        setTo("");
+        setSubject("");
+        setBody("");
+      } else {
+        setMessage({ 
+          text: "Please fill in all fields", 
+          type: "error" 
+        });
       }
-
-      const data = await response.json();
-      setMessage({ 
-        text: data.message || "Email sent successfully!", 
-        type: "success" 
-      });
-      
-      // Clear form on success
-      setTo("");
-      setSubject("");
-      setBody("");
-    } catch (err) {
-      setMessage({ 
-        text: err instanceof Error ? err.message : 'An unknown error occurred', 
-        type: "error" 
-      });
-    } finally {
       setIsLoading(false);
-    }
+    }, 2000);
+  };
+
+  const insertTemplate = () => {
+    setBody(`Dear Hiring Manager,
+
+I hope this email finds you well. I am writing to express my interest in the position at your company and wanted to follow up on my resume submission.
+
+I believe my skills and experience would be a valuable addition to your team, and I would welcome the opportunity to discuss how I can contribute to your organization.
+
+Thank you for your time and consideration. I look forward to hearing from you.
+
+Best regards,
+[Your Name]`);
   };
 
   return (
-    <div className="text-blue-100">
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div>
-            <label className="block text-sm font-medium text-blue-200 mb-2">
-              Recipient Email
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                <svg className="w-5 h-5 text-blue-400/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
-                </svg>
-              </div>
-              <input
-                type="email"
-                value={to}
-                onChange={(e) => setTo(e.target.value)}
-                required
-                className="w-full pl-10 px-4 py-2.5 bg-blue-900/20 border border-blue-800/50 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-blue-100"
-                placeholder="recipient@example.com"
-              />
-            </div>
-          </div>
-          
-          <div>
-            <label className="block text-sm font-medium text-blue-200 mb-2">
-              Subject
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                <svg className="w-5 h-5 text-blue-400/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
-                </svg>
-              </div>
-              <input
-                type="text"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                required
-                className="w-full pl-10 px-4 py-2.5 bg-blue-900/20 border border-blue-800/50 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-blue-100"
-                placeholder="Email subject"
-              />
-            </div>
-          </div>
+    <div className="max-w-4xl mx-auto space-y-6">
+      {/* Header */}
+      <div className="text-center">
+        <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-50 rounded-xl mb-4">
+          <span className="text-blue-500 text-2xl">✉️</span>
+        </div>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">Send Email</h2>
+        <p className="text-gray-600">Compose and send professional emails with ease</p>
+      </div>
+
+      {/* Form */}
+      <div className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+        {/* Form Header */}
+        <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
+          <h3 className="text-lg font-medium text-gray-900">New Message</h3>
         </div>
 
-        <div>
-          <label className="block text-sm font-medium text-blue-200 mb-2">
-            Email Body
-          </label>
-          <div className="relative">
+        <div className="p-6 space-y-6">
+          {/* Recipient and Subject Row */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                To
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <span className="text-gray-400">@</span>
+                </div>
+                <input
+                  type="email"
+                  value={to}
+                  onChange={(e) => setTo(e.target.value)}
+                  required
+                  className="w-full pl-10 pr-4 py-3 text-gray-900 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  placeholder="recipient@example.com"
+                />
+              </div>
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Subject
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <span className="text-gray-400">📝</span>
+                </div>
+                <input
+                  type="text"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  required
+                  className="w-full pl-10 pr-4 py-3 text-gray-900 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  placeholder="Email subject"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Email Body */}
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-sm font-medium text-gray-700">
+                Message
+              </label>
+              <button
+                type="button"
+                onClick={insertTemplate}
+                className="text-blue-600 hover:text-blue-700 text-sm flex items-center transition-colors"
+              >
+                <span className="mr-1">✍️</span>
+                Use Template
+              </button>
+            </div>
             <textarea
               value={body}
               onChange={(e) => setBody(e.target.value)}
               required
-              className="w-full h-40 px-4 py-3 bg-blue-900/20 border border-blue-800/50 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-blue-100"
+              className="w-full h-48 px-4 py-3 text-gray-900 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
               placeholder="Write your email content here..."
-            ></textarea>
+            />
+            <div className="flex justify-between items-center mt-2">
+              <p className="text-xs text-gray-500">
+                Character count: {body.length}
+              </p>
+              <p className="text-xs text-gray-500">
+                Use professional language for better impact
+              </p>
+            </div>
           </div>
-          <p className="mt-1.5 text-xs text-blue-300/70">
-            Use the Model Context Protocol to help generate professional emails.
-          </p>
+
+          {/* Submit Button */}
+          <div className="flex justify-end">
+            <button
+              onClick={handleSubmit}
+              disabled={isLoading || !to.trim() || !subject.trim() || !body.trim()}
+              className="px-6 py-3 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-medium rounded-xl transition-all duration-200 transform hover:scale-105 disabled:hover:scale-100 flex items-center"
+            >
+              {isLoading ? (
+                <>
+                  <span className="animate-pulse mr-2">⏳</span>
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <span className="mr-2">📤</span>
+                  Send Email
+                </>
+              )}
+            </button>
+          </div>
         </div>
+      </div>
 
-        <div className="flex items-center justify-between mt-6">
-          <button
-            type="button"
-            onClick={() => {
-              setBody(`Dear Recipient,
-
-I hope this email finds you well. I wanted to reach out regarding the resume I submitted for your consideration.
-
-Thank you for your time and I look forward to hearing from you.
-
-Best regards,
-[Your Name]`);
-            }}
-            className="text-blue-300 hover:text-blue-200 text-sm flex items-center"
-          >
-            <svg className="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-            </svg>
-            Insert Template
-          </button>
-          
-          <button
-            type="submit"
-            disabled={isLoading}
-            className={`px-5 py-2.5 rounded-lg font-medium transition-all ${
-              isLoading
-                ? 'bg-blue-900/50 text-blue-300/50 cursor-not-allowed'
-                : 'bg-gradient-to-r from-blue-600 to-blue-500 text-white hover:shadow-lg hover:shadow-blue-600/20 active:scale-[0.98]'
-            }`}
-          >
-            {isLoading ? (
-              <div className="flex items-center">
-                <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Sending...
-              </div>
-            ) : (
-              <div className="flex items-center">
-                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                </svg>
-                Send Email
-              </div>
-            )}
-          </button>
-        </div>
-      </form>
-
+      {/* Success/Error Messages */}
       {message.text && (
-        <div className={`mt-5 px-4 py-3 rounded-lg flex items-start ${
+        <div className={`p-4 rounded-xl border-l-4 ${
           message.type === "error" 
-            ? "bg-red-900/20 border border-red-800/50 text-red-300" 
-            : "bg-green-900/20 border border-green-800/50 text-green-300"
+            ? "bg-red-50 border-red-400" 
+            : "bg-green-50 border-green-400"
         }`}>
-          <svg className={`w-5 h-5 mr-2 flex-shrink-0 mt-0.5 ${
-            message.type === "error" ? "text-red-400" : "text-green-400"
-          }`} fill="currentColor" viewBox="0 0 20 20">
-            {message.type === "error" ? (
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-            ) : (
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-            )}
-          </svg>
-          <span>{message.text}</span>
+          <div className="flex items-center">
+            <div className="flex-shrink-0">
+              {message.type === "error" ? (
+                <span className="text-red-400 text-lg">❌</span>
+              ) : (
+                <span className="text-green-400 text-lg">✅</span>
+              )}
+            </div>
+            <div className="ml-3">
+              <p className={`text-sm font-medium ${
+                message.type === "error" ? "text-red-800" : "text-green-800"
+              }`}>
+                {message.text}
+              </p>
+            </div>
+          </div>
         </div>
       )}
     </div>

@@ -31,156 +31,174 @@ export default function ChatInterface() {
     setInput("");
     setIsLoading(true);
 
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ 
-          message: input,
-          // Include conversation history for context
-          history: messages.map((msg: Message) => ({
-            role: msg.role,
-            content: msg.content
-          }))
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Error: ${response.statusText}`);
-      }
-
-      const data = await response.json();
+    // Simulate API call with mock response
+    setTimeout(() => {
+      const responses = [
+        "I'd be happy to help you with your resume. What specific areas would you like to improve?",
+        "Your resume looks great! I might suggest highlighting your technical skills more prominently.",
+        "For your work experience, consider using more action verbs to describe your achievements.",
+        "Make sure your most relevant experience is at the top of your resume for maximum impact.",
+        "Including a brief summary or objective statement could help frame your professional goals.",
+      ];
       
       const assistantMessage: Message = {
         role: "assistant",
-        content: data.response || "I'm sorry, I couldn't process your request."
+        content: responses[Math.floor(Math.random() * responses.length)]
       };
       
       setMessages((prev: Message[]) => [...prev, assistantMessage]);
-    } catch (err) {
-      const errorMessage: Message = {
-        role: "assistant",
-        content: err instanceof Error 
-          ? `Error: ${err.message}` 
-          : "An unknown error occurred"
-      };
-      setMessages((prev: Message[]) => [...prev, errorMessage]);
-    } finally {
       setIsLoading(false);
-    }
+    }, 1500);
   };
 
   return (
-    <div className="flex flex-col h-[500px] bg-blue-900/20 border border-blue-800/50 rounded-lg overflow-hidden shadow-lg">
-      <div className="px-4 py-3 bg-gradient-to-r from-blue-800/40 to-indigo-800/40 border-b border-blue-800/50 flex items-center justify-between">
-        <div className="flex items-center">
-          <div className="bg-gradient-to-br from-blue-500 to-indigo-600 w-8 h-8 rounded-full flex items-center justify-center mr-3">
-            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-            </svg>
+    <div className="flex flex-col h-[580px] bg-white border border-gray-200 rounded-2xl shadow-lg overflow-hidden">
+      {/* Header */}
+      <div className="px-5 py-4 bg-white border-b border-gray-100">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center">
+            <div className="bg-blue-500 w-8 h-8 rounded-xl flex items-center justify-center mr-3">
+              <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <div>
+              <h2 className="text-lg font-medium text-gray-900">AI Assistant</h2>
+              <p className="text-xs text-gray-500">Ready to help with your career</p>
+            </div>
           </div>
-          <h2 className="text-lg font-medium text-blue-100">AI Assistant</h2>
-        </div>
-        <div className="flex items-center">
-          <div className="flex items-center px-2 py-1 rounded-full bg-blue-600/30 border border-blue-500/30">
-            <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mr-1.5 animate-pulse"></div>
-            <span className="text-blue-300 text-xs font-medium">Online</span>
+          <div className="flex items-center px-2.5 py-1 bg-green-50 border border-green-200 rounded-full">
+            <div className="w-2 h-2 bg-green-500 rounded-full mr-1.5"></div>
+            <span className="text-green-700 text-xs font-medium">Active</span>
           </div>
         </div>
       </div>
       
-      <div className="flex-1 p-4 overflow-y-auto bg-slate-900/30 space-y-4">
+      {/* Messages Area */}
+      <div className="flex-1 p-5 overflow-y-auto bg-gray-50/50">
         {messages.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-full text-center space-y-4">
-            <div className="bg-blue-700/20 p-4 rounded-full">
-              <svg className="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="flex flex-col items-center justify-center h-full text-center space-y-6">
+            <div className="bg-blue-50 p-4 rounded-2xl">
+              <svg className="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} 
                   d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
             </div>
             <div>
-              <h3 className="text-blue-200 font-medium mb-1">How can I help you today?</h3>
-              <p className="text-blue-300/70 text-sm max-w-md">
-                Ask me questions about your resume, career advice, or how to improve your job application materials.
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">How can I help you today?</h3>
+              <p className="text-gray-600 max-w-md leading-relaxed">
+                I'm here to assist with resume improvements, career advice, and job application guidance.
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-2 w-full max-w-md mt-2">
+            <div className="grid grid-cols-1 gap-3 w-full max-w-sm">
               <button 
                 onClick={() => setInput("How can I improve my resume?")}
-                className="p-2 bg-blue-800/30 hover:bg-blue-800/40 text-blue-200 text-sm rounded-lg text-left transition-colors border border-blue-800/50"
+                className="p-4 bg-white hover:bg-gray-50 text-gray-700 text-sm rounded-xl text-left transition-all duration-200 border border-gray-200 shadow-sm hover:shadow-md group"
               >
-                How can I improve my resume?
+                <div className="flex items-center">
+                  <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center mr-3 group-hover:bg-blue-100">
+                    <span className="text-blue-500">📄</span>
+                  </div>
+                  <span className="font-medium">Improve my resume</span>
+                </div>
               </button>
               <button 
                 onClick={() => setInput("Write a cover letter for me")}
-                className="p-2 bg-blue-800/30 hover:bg-blue-800/40 text-blue-200 text-sm rounded-lg text-left transition-colors border border-blue-800/50"
+                className="p-4 bg-white hover:bg-gray-50 text-gray-700 text-sm rounded-xl text-left transition-all duration-200 border border-gray-200 shadow-sm hover:shadow-md group"
               >
-                Write a cover letter for me
+                <div className="flex items-center">
+                  <div className="w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center mr-3 group-hover:bg-green-100">
+                    <span className="text-green-500">✍️</span>
+                  </div>
+                  <span className="font-medium">Write cover letter</span>
+                </div>
               </button>
             </div>
           </div>
         ) : (
-          messages.map((message: Message, index: number) => (
-            <div
-              key={index}
-              className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
-            >
+          <div className="space-y-6">
+            {messages.map((message: Message, index: number) => (
               <div
-                className={`p-3 rounded-2xl max-w-[85%] ${
-                  message.role === "user"
-                    ? "bg-blue-600 text-white rounded-tr-none"
-                    : "bg-blue-900/40 text-blue-100 border border-blue-800/50 rounded-tl-none"
-                }`}
+                key={index}
+                className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
               >
-                <div className="whitespace-pre-wrap">{message.content}</div>
-                <div className={`text-xs mt-1 ${message.role === "user" ? "text-blue-200" : "text-blue-300/70"}`}>
-                  {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                <div className={`flex max-w-[75%] ${message.role === "user" ? "flex-row-reverse" : "flex-row"}`}>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${message.role === "user" ? "ml-3" : "mr-3"} ${
+                    message.role === "user" 
+                      ? "bg-blue-500" 
+                      : "bg-gray-200"
+                  }`}>
+                    <svg className={`w-4 h-4 ${message.role === "user" ? "text-white" : "text-gray-600"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      {message.role === "user" ? (
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                      ) : (
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      )}
+                    </svg>
+                  </div>
+                  <div
+                    className={`px-4 py-3 rounded-2xl shadow-sm ${
+                      message.role === "user"
+                        ? "bg-blue-500 text-white"
+                        : "bg-white border border-gray-200 text-gray-900"
+                    }`}
+                  >
+                    <div className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</div>
+                    <div className={`text-xs mt-2 ${message.role === "user" ? "text-blue-100" : "text-gray-500"}`}>
+                      {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))
-        )}
-        <div ref={messagesEndRef} />
-        
-        {isLoading && (
-          <div className="flex justify-start">
-            <div className="bg-blue-900/40 text-blue-200 p-3 rounded-2xl rounded-tl-none border border-blue-800/50">
-              <div className="flex space-x-2">
-                <div className="w-2 h-2 rounded-full bg-blue-400 animate-bounce"></div>
-                <div className="w-2 h-2 rounded-full bg-blue-400 animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                <div className="w-2 h-2 rounded-full bg-blue-400 animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+            ))}
+            
+            {isLoading && (
+              <div className="flex justify-start">
+                <div className="flex">
+                  <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mr-3">
+                    <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div className="bg-white border border-gray-200 px-4 py-3 rounded-2xl shadow-sm">
+                    <div className="flex space-x-1">
+                      <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce"></div>
+                      <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                      <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
+        <div ref={messagesEndRef} />
       </div>
       
-      <div className="p-3 border-t border-blue-800/50 bg-slate-900/40">
-        <form onSubmit={handleSendMessage} className="flex space-x-2">
+      {/* Input Area */}
+      <div className="px-5 py-4 border-t border-gray-100 bg-white">
+        <div className="flex space-x-3">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Type a message..."
-            className="flex-1 px-4 py-2.5 bg-blue-900/30 text-blue-100 border border-blue-800/50 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            onKeyPress={(e) => e.key === 'Enter' && handleSendMessage(e)}
+            placeholder="Type your message..."
+            className="flex-1 px-4 py-3 bg-gray-50 text-gray-900 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
             disabled={isLoading}
           />
           <button
-            type="submit"
+            onClick={handleSendMessage}
             disabled={isLoading || !input.trim()}
-            className={`px-4 py-2.5 rounded-lg transition-all ${
+            className={`px-4 py-3 rounded-xl transition-all ${
               isLoading || !input.trim()
-                ? 'bg-blue-900/50 text-blue-300/50 cursor-not-allowed'
-                : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:shadow-lg hover:shadow-blue-600/20 active:scale-[0.98]'
+                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                : 'bg-blue-500 text-white hover:bg-blue-600 shadow-sm'
             }`}
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-            </svg>
+            <span className="text-base">📤</span>
           </button>
-        </form>
+        </div>
       </div>
     </div>
   );

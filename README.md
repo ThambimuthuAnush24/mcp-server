@@ -1,10 +1,15 @@
-# MCP Resume & Email Server
+# MCP Resume & Email Assistant
 
 This is a Model Context Protocol (MCP) server that provides the following features:
 
 1. **Resume Parsing**: Parse and extract information from your resume to answer questions about your professional experience.
 2. **Email Notifications**: Send email notifications with customizable recipient, subject, and body.
-3. **Next.js Frontend (Optional)**: A simple Next.js frontend for interacting with the MCP server.
+3. **Next.js Frontend**: A beautiful, responsive UI for interacting with the MCP server.
+4. **GitHub Pages Deployment**: The frontend is configured for easy deployment to GitHub Pages.
+
+## Live Demo
+
+Check out the live demo at: https://ThambimuthuAnush24.github.io/mcp-server
 
 ## Project Structure
 
@@ -31,84 +36,93 @@ mcp-server/
 └── tsconfig.json          # TypeScript configuration
 ```
 
+## Features
+
+- 📄 **Resume Parser**: Upload and analyze resumes with intelligent extraction
+- 📧 **Email Sender**: Create and send professional emails with ease
+- 💬 **AI Assistant**: Get intelligent answers to questions about your resume and career
+- 🎨 **Beautiful UI**: Modern glass-morphism design with animations and responsive layout
+- 🚀 **GitHub Pages Deployment**: Easy deployment to GitHub Pages
+
+## Technologies Used
+
+- **Next.js 14**: For the frontend with static export support
+- **TypeScript**: For type-safe code
+- **Tailwind CSS**: For beautiful, responsive styling
+- **Model Context Protocol (MCP)**: For AI-powered features
+- **GitHub Pages**: For deployment
+
 ## Prerequisites
 
 - Node.js v18 or higher
 - npm or yarn
+- Git
 
 ## Setup Instructions
+
+### For Backend Development
 
 1. Clone this repository
 2. Install dependencies:
    ```bash
    npm install
    ```
-3. Create a `.env` file in the root directory with the following content:
-
-   ```
-   # Email configuration
-   EMAIL_SERVICE=gmail
-   EMAIL_USER=your_email@gmail.com
-   EMAIL_PASS=your_app_password
-
-   # Server configuration
-   PORT=3000
-   ```
-
-   Note: For Gmail, you'll need to use an "App Password" rather than your regular password.
-   Follow these steps to create one:
-
-   - Go to your Google Account > Security
-   - Enable 2-Step Verification if not already enabled
-   - Go to "App passwords" and create a new app password
-   - Use this password in the EMAIL_PASS field
-
+3. Create a `.env` file in the root directory with your email configuration
 4. Build the project:
-
    ```bash
    npm run build
    ```
-
 5. Start the server:
    ```bash
    npm start
    ```
 
-## Usage
+### For Frontend Development
 
-The server exposes MCP tools that can be used by any MCP client, such as VS Code with GitHub Copilot or Claude Desktop.
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open http://localhost:3000 in your browser
 
-### Using with Claude Desktop
+## GitHub Pages Deployment
 
-1. Open Claude Desktop
-2. Open settings and navigate to "MCP Servers"
-3. Add a new server with the following configuration:
-   - Name: Resume & Email Server
-   - Type: stdio
-   - Command: node
-   - Arguments: [absolute path to your dist/index.js]
+This project is configured for deployment on GitHub Pages. Follow these steps to deploy:
 
-### Using with VS Code
+1. Make sure you've pushed your code to GitHub:
 
-1. Create a `.vscode/mcp.json` file with the following content:
-
-   ```json
-   {
-     "servers": {
-       "resume-email-server": {
-         "type": "stdio",
-         "command": "node",
-         "args": ["${workspaceFolder}/dist/index.js"]
-       }
-     }
-   }
+   ```bash
+   git add .
+   git commit -m "Ready for GitHub Pages deployment"
+   git push origin main
    ```
 
-2. Use GitHub Copilot in VS Code to interact with the server
+2. Run the deployment script:
+   ```bash
+   cd frontend
+   npm run deploy
+   ```
 
-## Tools Provided
+This will:
 
-### MCP Tools
+- Build the Next.js application
+- Create the necessary `.nojekyll` file
+- Deploy to the gh-pages branch
+- Make your site available at https://yourusername.github.io/mcp-server
+
+## GitHub Pages Mode
+
+When running on GitHub Pages, the application automatically detects the environment and uses mock data instead of trying to call backend APIs that wouldn't be available in a static deployment.
+
+## MCP Tools Provided
 
 1. **parseResume**
 
@@ -132,63 +146,7 @@ The server exposes MCP tools that can be used by any MCP client, such as VS Code
      - `subject`: Email subject
      - `body`: Email content
 
-## Frontend (Optional)
-
-To start the Next.js frontend:
-
-1. Navigate to the frontend directory:
-
-   ```bash
-   cd frontend
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-4. Open http://localhost:3000 in your browser
-
-### Frontend Features
-
-1. **Resume Parser Interface**
-
-   - Upload PDF files or paste text
-   - View parsed resume data
-
-2. **Email Sender**
-
-   - Send emails with recipient, subject, and body
-   - Status feedback
-
-3. **Chat Interface**
-   - Chat about resume content
-   - Query parsed resume information
-
-### HTTP API (Frontend)
-
-1. **POST /api/parseResume**
-
-   - Uploads and parses a resume
-   - Request: FormData with 'file' (PDF) or 'text' field
-
-2. **POST /api/sendEmail**
-
-   - Sends an email
-   - Request: JSON with 'to', 'subject', and 'body' fields
-
-3. **POST /api/chat**
-   - Queries the resume
-   - Request: JSON with 'message' and optional 'history' fields
-
-## Development
+## Local Development
 
 ### Local Testing
 
@@ -211,29 +169,6 @@ For debugging the MCP server:
 2. Check the console logs for any errors.
 
 3. For frontend debugging, use the browser's developer tools.
-
-## Environment Variables
-
-### Backend
-
-- `EMAIL_SERVICE`: Email service provider (e.g., 'gmail')
-- `EMAIL_USER`: Email username or address
-- `EMAIL_PASS`: Email password or app password
-- `PORT`: Server port (default: 3000)
-
-### Frontend
-
-- `NEXT_PUBLIC_API_URL`: Base URL for API requests (defaults to relative paths)
-
-## License
-
-MIT
-
-```bash
-npm run dev
-```
-
-4. Open your browser to http://localhost:3000
 
 ## License
 

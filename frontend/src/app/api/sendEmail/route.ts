@@ -1,4 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { mockEmailSender } from '@/utils/mockData';
+
+// Environment detection to handle GitHub Pages deployment
+const isStaticExport = process.env.NEXT_PUBLIC_GITHUB_PAGES === 'true' || 
+                       typeof window !== 'undefined';
 
 // Handle email sending through the MCP server
 export async function POST(request: NextRequest) {
@@ -22,13 +27,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // For demonstration, we'll return a success response
-    // In a real implementation, this would call the MCP server
+    // Use mock data for GitHub Pages deployment
+    const result = mockEmailSender(to, subject, body);
     console.log(`Mock email sent to: ${to}, subject: ${subject}`);
 
     return NextResponse.json({ 
       message: `Email sent successfully to ${to}!`,
+      success: true,
       result: {
+        ...result,
         to,
         subject,
         body: body.substring(0, 100) + (body.length > 100 ? '...' : '')

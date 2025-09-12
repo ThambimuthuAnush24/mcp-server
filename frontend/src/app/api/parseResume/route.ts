@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { spawn } from 'child_process';
 import { join } from 'path';
+import { mockResumeParser } from '@/utils/mockData';
+
+// Environment detection to handle GitHub Pages deployment
+const isStaticExport = process.env.NEXT_PUBLIC_GITHUB_PAGES === 'true' || 
+                       typeof window !== 'undefined';
 
 // Handle resume parsing requests through the MCP server
 export async function POST(request: NextRequest) {
@@ -15,8 +20,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Call the MCP server directly
-    const result = await callMcpTool('parseResume', { resumeText });
+    let result;
+    
+    // For GitHub Pages deployment, use mock data
+    if (isStaticExport) {
+      result = mockResumeParser(resumeText);
+    } else {
+      // Call the MCP server directly
+      result = await callMcpTool('parseResume', { resumeText });
+    }
 
     return NextResponse.json({ 
       success: true, 
